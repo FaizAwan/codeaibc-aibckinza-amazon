@@ -1,5 +1,5 @@
 import json
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
 
 from django.http import JsonResponse
 from django.shortcuts import render
@@ -17,14 +17,15 @@ PRODUCTS = [
 PRODUCT_INDEX = {p["id"]: p for p in PRODUCTS}
 
 
-def home(request):
-    """Render the product listing page."""
-    return render(request, "index.html", {"products": PRODUCTS})
-
-
 def _cart(request):
     """Return the cart from the session as {product_id: quantity}."""
     return request.session.get("cart", {})
+
+
+def home(request):
+    """Render the product listing page with the current cart count."""
+    cart_count = sum(_cart(request).values())
+    return render(request, "index.html", {"products": PRODUCTS, "cart_count": cart_count})
 
 
 def cart(request):
@@ -62,7 +63,14 @@ def add_to_cart(request):
 
     cart_data = _cart(request)
     key = str(product_id)
-    cart_data[key] = min(cart_data.get(key, 0) + qty, product["stock"])
+    new_total = cart_data.get(key, 0) + qty
+    if new_total > product["stock"]:
+        return JsonResponse(
+            {"error": f"Only {product['stock']} in stock"},
+            status=400,
+        )
+
+    cart_data[key] = new_total
     request.session["cart"] = cart_data
     request.session.modified = True
 

@@ -10,7 +10,7 @@
 <body>
   <header class="topbar">
     <a href="{% url 'home' %}" class="brand">Marketplace</a>
-    <a href="{% url 'cart' %}" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+    <a href="{% url 'cart' %}" class="cart-link">Cart (<span id="cart-count">{{ cart_count }}</span>)</a>
   </header>
 
   <main class="grid">
