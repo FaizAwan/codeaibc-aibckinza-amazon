@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f8; color: #222; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 14px 24px; background: #232f3e; color: #fff; }
+.topbar a { color: #fff; text-decoration: none; }
+.brand { font-weight: 700; font-size: 1.2rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; padding: 24px; }
+.card { background: #fff; border-radius: 10px; padding: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 8px; }
+.card img { width: 100%; border-radius: 8px; }
+.card h3 { font-size: 1rem; margin: 0; }
+.price { font-weight: 700; font-size: 1.1rem; margin: 0; }
+.rating { font-size: .85rem; color: #555; margin: 0; }
+.add-btn { margin-top: auto; padding: 10px; border: 0; border-radius: 6px; background: #ffd814; font-weight: 600; cursor: pointer; }
+.add-btn:disabled { background: #ddd; cursor: not-allowed; }
+.cart { max-width: 700px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 10px; }
+.total { font-size: 1.2rem; font-weight: 700; }

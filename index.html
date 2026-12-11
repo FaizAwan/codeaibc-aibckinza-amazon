@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketplace (Preview)</title>
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <span class="brand">Marketplace</span>
+    <a href="#" class="cart-link">Cart (<span id="cart-count">0</span>)</a>
+  </header>
+  <main class="grid" id="products"></main>
+  <p style="text-align:center;color:#555;padding:0 24px">
+    This preview shows the shop UI only. To run the real Django app on your PC, see How to run.
+  </p>
+  <script>
+    // Demo data and localStorage cart for the hosted preview.
+    const products = [
+      { id: 1, title: "Wireless Bluetooth Headphones", price: "89.99", rating: 4.5, reviews: 1248, image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop" },
+      { id: 2, title: "Smart Watch Series 9", price: "199.00", rating: 4.7, reviews: 3421, image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop" },
+      { id: 3, title: "Portable Power Bank 20000mAh", price: "34.99", rating: 4.3, reviews: 892, image: "https://images.unsplash.com/photo-1590834333615-992036669580?w=400&h=400&fit=crop" },
+      { id: 4, title: "Mechanical Keyboard RGB", price: "74.50", rating: 4.6, reviews: 567, image: "https://images.unsplash.com/photo-1587829741301-1c7e9f7c4f4a?w=400&h=400&fit=crop" },
+    ];
+    const cart = JSON.parse(localStorage.getItem("cart") || "{}");
+    const countEl = document.getElementById("cart-count");
+    const updateCount = () => {
+      countEl.textContent = Object.values(cart).reduce((a, b) => a + b, 0);
+    };
+    document.getElementById("products").innerHTML = products.map((p) => `
+      <article class="card">
+        <img src="${p.image}" alt="${p.title}">
+        <h3>${p.title}</h3>
+        <p class="price">$${p.price}</p>
+        <p class="rating">${p.rating} stars (${p.reviews} reviews)</p>
+        <button class="add-btn" data-id="${p.id}">Add to cart</button>
+      </article>`).join("");
+    document.querySelectorAll(".add-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.id;
+        cart[id] = (cart[id] || 0) + 1;
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCount();
+      });
+    });
+    updateCount();
+  </script>
+</body>
+</html>
